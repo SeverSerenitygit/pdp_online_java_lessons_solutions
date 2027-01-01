@@ -9,6 +9,9 @@ import Lesson10.Final.service.UserService;
 
 import java.util.Scanner;
 
+/**
+ * handles login, register and exit and direct them into correct methods
+ */
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);

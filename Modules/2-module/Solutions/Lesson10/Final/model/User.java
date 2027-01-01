@@ -29,6 +29,12 @@ public class User extends GenericClass {
         this.role = role;
     }
 
+    /**
+     * method to change password
+     * @param oldPassword giving old password for authentication
+     * @param newPassword providing new password if successfully authenticated
+     * @return {@code true} if password has successfully changed {@code false} otherwise
+     */
     public boolean setPassword(String oldPassword, String newPassword) {
         if (oldPassword.equals(password)) {
             password = newPassword;

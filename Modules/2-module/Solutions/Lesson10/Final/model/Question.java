@@ -6,10 +6,17 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class Question extends GenericClass implements Quiz {
+    /** specifies maximum number of answers a question can have */
     private static final int MAX_ANSWERS = 4;
     private String question;
+    /** List to hold Answers for a question */
     private List<Answer> listOfAnswer = new ArrayList<>();
 
+    /**
+     * constructor to accept both question and the list of answers
+     * @param question question text
+     * @param answers list of answers
+     */
     public Question(String question, List<Answer> answers) {
         this.question = question;
         addAll(answers);
@@ -27,10 +34,17 @@ public class Question extends GenericClass implements Quiz {
         return List.copyOf(listOfAnswer);
     }
 
+    /**
+     * method to check whatever answers can be added to the question
+     * @return {@code true} if answer can be added {@code false} otherwise
+     */
     private boolean canAddAnswer() {
         return listOfAnswer.size() < MAX_ANSWERS;
     }
 
+    /**
+     * method to print Question text and it's available answers
+     */
     public void show() {
         System.out.println("Question: " + question);
         System.out.println("Answers: ");
@@ -41,6 +55,10 @@ public class Question extends GenericClass implements Quiz {
         );
     }
 
+    /**
+     * method to get correct answer's index from the list
+     * @return index of the correct answer
+     */
     public int getCorrectAnswerIndex() {
         for (int i = 0; i < listOfAnswer.size(); i++) {
             if (listOfAnswer.get(i).correct()) {
@@ -52,6 +70,11 @@ public class Question extends GenericClass implements Quiz {
 
     }
 
+    /**
+     * method to add answer to a question
+     * @param answer answer being added to a question
+     * @return {@code true} if answer successfully added to a question {@code false} otherwise
+     */
     public boolean add(Answer answer) {
         // check whatever there are already four answers
         if (!canAddAnswer()) {
@@ -71,6 +94,12 @@ public class Question extends GenericClass implements Quiz {
         return true;
     }
 
+    /**
+     * method to add answer to a question in specific index
+     * @param answer answer being added to a question
+     * @param index specify index to add answer at
+     * @return {@code true} if answer successfully added to a question {@code false} otherwise
+     */
     public boolean add(Answer answer, int index) {
         // check whatever there are already four answers
         if (!canAddAnswer()) {
@@ -90,6 +119,11 @@ public class Question extends GenericClass implements Quiz {
         return true;
     }
 
+    /**
+     * method to add answers to a question at once
+     * @param answers list of answers to add to a question
+     * @return {@code true} if answers successfully added to a question {@code false} otherwise
+     */
     public boolean addAll(List<Answer> answers) {
         if (listOfAnswer.size() + answers.size() > MAX_ANSWERS) {
             System.out.println("question can not contain more than four answers!");
@@ -118,11 +152,20 @@ public class Question extends GenericClass implements Quiz {
         return true;
     }
 
-
+    /**
+     * method to delete answer from a question
+     * @param answer answer being removed
+     * @return {@code true} if answer successfully removed from a question {@code false} otherwise
+     */
     public boolean delete(Answer answer) {
         return listOfAnswer.remove(answer);
     }
 
+    /**
+     * method to delete answer from a question in specific index
+     * @param index specifying the index to delete
+     * @return {@code true} if answer successfully removed from a question {@code false} otherwise
+     */
     public boolean delete(int index) {
         try {
             listOfAnswer.remove(index);

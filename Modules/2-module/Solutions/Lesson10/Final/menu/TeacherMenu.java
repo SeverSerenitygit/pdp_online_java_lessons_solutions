@@ -18,6 +18,9 @@ public class TeacherMenu {
         this.questionService = questionService;
     }
 
+    /**
+     * Opening menu for Student with five options
+     */
     public void open() {
         while (true) {
             System.out.println("1. Create\n2. Delete\n3. Update\n4. List\n5. Exit");
@@ -34,6 +37,9 @@ public class TeacherMenu {
         }
     }
 
+    /**
+     * calls questionService class's create method to create question
+     */
     private void createQuestion() {
         String text = readLine("Question text: ");
         if (questionService.create(text, readAnswers())) {
@@ -41,12 +47,19 @@ public class TeacherMenu {
         }
     }
 
+    /**
+     * calls questionService class's delete method to delete question
+     */
     private void deleteQuestion() {
         if (questionService.delete(readIndex())) {
             System.out.println("Question deleted");
         }
     }
 
+    /**
+     * calls questionService class's update method to update question
+     * performs additional checks to see if valid question
+     */
     private void updateQuestion() {
         int index = readIndex();
 
@@ -61,6 +74,9 @@ public class TeacherMenu {
         }
     }
 
+    /**
+     * lists questions with indexes
+     */
     private void listQuestions() {
         AtomicInteger number = new AtomicInteger(1);
         Arrays.stream(questionService.getQuestions()).forEach(question -> {
@@ -69,6 +85,10 @@ public class TeacherMenu {
         });
     }
 
+    /**
+     * reads answers from user to create a question
+     * @return returns List of answers provided by the user
+     */
     private List<Answer> readAnswers() {
         List<Answer> answers = new ArrayList<>();
         while (answers.size() < 4) {
@@ -91,6 +111,11 @@ public class TeacherMenu {
         }
     }
 
+    /**
+     * prompts a message and asks for user input
+     * @param prompt message to be prompted
+     * @return string inputted by the user
+     */
     private String readLine(String prompt) {
         System.out.print(prompt);
         return scanner.nextLine().trim();

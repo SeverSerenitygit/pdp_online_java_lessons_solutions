@@ -14,6 +14,11 @@ public class StudentMenu {
         this.questionService = questionService;
     }
 
+    /**
+     * Opening menu for Student with two possible options:
+     * 1. start quiz
+     * 2. Exit
+     */
     public void open() {
         while (true) {
             System.out.println("1. Start\n2. Exit");
@@ -27,6 +32,9 @@ public class StudentMenu {
         }
     }
 
+    /**
+     * method to start the quiz, asks all the questions, gets answers and prints the results at the end of the test
+     */
     private void startQuiz() {
         Question[] questions = questionService.getQuestions();
         String[][] userResult = new String[10][3];
@@ -51,6 +59,12 @@ public class StudentMenu {
         }
     }
 
+    /**
+     * helper method for startQuiz(), reads choice for question from the user and returns it
+     * @param max specifies the maximum number of answers available to specific question
+     *            (will happen automatically) don't interfere
+     * @return returns the choice the user has made
+     */
     private int readChoice(int max) {
         while (true) {
             System.out.print("Your choice (number): ");
