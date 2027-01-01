@@ -29,6 +29,11 @@ public class StudentMenu {
         Question[] questions = questionService.getQuestions();
         String[][] userResult = new String[10][3];
 
+        if (questions.length == 0) {
+            System.out.println("There are no questions yet");
+            return;
+        }
+
         for (int i = 0; i < questions.length; i++) {
             questions[i].show();
             int choice = readChoice(questions[i].getListOfAnswer().size());

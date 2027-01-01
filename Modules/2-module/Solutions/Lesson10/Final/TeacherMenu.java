@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class TeacherMenu {
     private final Scanner scanner;
@@ -45,6 +46,12 @@ public class TeacherMenu {
 
     private void updateQuestion() {
         int index = readIndex();
+
+        if (index < 0 || index >= questionService.getQuestions().length) {
+            System.out.println("Question not found");
+            return;
+        }
+
         String text = readLine("New question text: ");
         if (questionService.update(index, text, readAnswers())) {
             System.out.println("Question updated");
@@ -52,7 +59,11 @@ public class TeacherMenu {
     }
 
     private void listQuestions() {
-        Arrays.stream(questionService.getQuestions()).forEach(Question::show);
+        AtomicInteger number = new AtomicInteger(1);
+        Arrays.stream(questionService.getQuestions()).forEach(question -> {
+            System.out.print(number.getAndIncrement() + ") ");
+            question.show();
+        });
     }
 
     private List<Answer> readAnswers() {
