@@ -41,6 +41,17 @@ public class Question extends GenericClass implements Quiz{
         );
     }
 
+    public int getCorrectAnswerIndex() {
+        for (int i = 0; i < listOfAnswer.size(); i++) {
+            if (listOfAnswer.get(i).correct()) {
+                return i;
+            }
+        }
+
+        return -1;
+
+    }
+
     boolean add(Answer answer) {
         // check whatever there are already four answers
         if (!canAddAnswer()) {

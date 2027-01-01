@@ -1,5 +1,6 @@
 package Lesson10.Final;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class StudentMenu {
@@ -15,12 +16,46 @@ public class StudentMenu {
         while (true) {
             System.out.println("1. Start\n2. Exit");
             switch (scanner.nextLine().trim()) {
-                case "1" -> System.out.println("Quiz not implemented yet");
+                case "1" -> startQuiz();
                 case "2" -> {
                     return;
                 }
                 default -> System.out.println("Invalid choice");
             }
+        }
+    }
+
+    private void startQuiz() {
+        Question[] questions = questionService.getQuestions();
+        String[][] userResult = new String[10][3];
+
+        for (int i = 0; i < questions.length; i++) {
+            questions[i].show();
+            int choice = readChoice(questions[i].getListOfAnswer().size());
+            boolean correct = choice == questions[i].getCorrectAnswerIndex() + 1;
+
+            userResult[i][0] = questions[i].getQuestion();
+            userResult[i][1] = String.valueOf(choice);
+            userResult[i][2] = String.valueOf(correct);
+        }
+
+        for (int i = 0; i < questions.length; i++) {
+            System.out.println(userResult[i][0] + " -> " + userResult[i][1] + " => " + userResult[i][2]);
+        }
+    }
+
+    private int readChoice(int max) {
+        while (true) {
+            System.out.print("Your choice (number): ");
+            try {
+                int choice = Integer.parseInt(scanner.nextLine().trim());
+                if (choice >= 1 && choice <= max) {
+                    return choice;
+                }
+            } catch (NumberFormatException e) {
+                // not a number: fall through to the message below
+            }
+            System.out.println("Enter a number from 1 to " + max);
         }
     }
 }

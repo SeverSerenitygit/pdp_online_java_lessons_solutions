@@ -8,31 +8,42 @@ public class Main {
         UserService userService = new UserService();
         userService.initializeUsers();
 
+        QuestionService questionService = new QuestionService();
+        StudentMenu studentMenu = new StudentMenu(scanner, questionService);
+        TeacherMenu teacherMenu = new TeacherMenu(scanner, questionService);
+
         while (true) {
             System.out.println("1. Login\n2. Register\n0. Quit");
             String choice = scanner.nextLine().trim();
 
             switch (choice) {
                 case "1" -> {
-                    System.out.println("Please enter the credentials.");
-                    System.out.print("username: ");
-                    String username = scanner.nextLine();
+                    System.out.print("Username: ");
+                    String username = scanner.nextLine().trim();
                     System.out.print("Password: ");
                     String password = scanner.nextLine();
 
                     User user = userService.login(username, password);
                     if (user != null) {
-                        System.out.println("Login Successful!");
-                        if () {
-
+                        System.out.println("Login successful!");
+                        if (user.getRole() == Role.TEACHER) {
+                            teacherMenu.open();
+                        } else {
+                            studentMenu.open();
                         }
                     }
-
-
                 }
                 case "2" -> {
-                    // TODO: read username and password, call userService.register(...)
-                    // print a success message if it returns true
+                    System.out.print("Username: ");
+                    String username = scanner.nextLine().trim();
+                    System.out.print("Password: ");
+                    String password = scanner.nextLine();
+
+                    if (username.isEmpty() || password.isBlank()) {
+                        System.out.println("Username and password cannot be empty");
+                    } else if (userService.register(username, password)) {
+                        System.out.println("Registration successful!");
+                    }
                 }
                 case "0" -> {
                     return;
