@@ -2,13 +2,11 @@ package Lesson10.Final;
 
 public class User extends GenericClass{
     private String username;
-    private String phone;
     private String password;
     private Role role;
 
-    public User(String name, String phone, String password, Role role) {
+    public User(String name, String password, Role role) {
         this.username = name;
-        this.phone = phone;
         this.password = password;
         this.role = role;
     }
@@ -40,11 +38,4 @@ public class User extends GenericClass{
         }
     }
 
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
 }
