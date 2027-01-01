@@ -1,6 +1,6 @@
-package Lesson10.Final;
+package Lesson10.Final.model;
 
-public class User extends GenericClass{
+public class User extends GenericClass {
     private String username;
     private String password;
     private Role role;

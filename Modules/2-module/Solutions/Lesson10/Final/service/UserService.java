@@ -1,4 +1,7 @@
-package Lesson10.Final;
+package Lesson10.Final.service;
+
+import Lesson10.Final.model.Role;
+import Lesson10.Final.model.User;
 
 public class UserService {
     private static final int MAX_USERS = 10;

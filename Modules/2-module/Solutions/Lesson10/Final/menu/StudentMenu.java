@@ -1,6 +1,8 @@
-package Lesson10.Final;
+package Lesson10.Final.menu;
 
-import java.util.List;
+import Lesson10.Final.model.Question;
+import Lesson10.Final.service.QuestionService;
+
 import java.util.Scanner;
 
 public class StudentMenu {

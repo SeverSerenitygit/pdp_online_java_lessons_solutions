@@ -1,5 +1,12 @@
 package Lesson10.Final;
 
+import Lesson10.Final.menu.StudentMenu;
+import Lesson10.Final.menu.TeacherMenu;
+import Lesson10.Final.model.Role;
+import Lesson10.Final.model.User;
+import Lesson10.Final.service.QuestionService;
+import Lesson10.Final.service.UserService;
+
 import java.util.Scanner;
 
 public class Main {

@@ -1,11 +1,11 @@
-package Lesson10.Final;
+package Lesson10.Final.model;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class Question extends GenericClass implements Quiz{
+public class Question extends GenericClass implements Quiz {
     private static final int MAX_ANSWERS = 4;
     private String question;
     private List<Answer> listOfAnswer = new ArrayList<>();
@@ -52,7 +52,7 @@ public class Question extends GenericClass implements Quiz{
 
     }
 
-    boolean add(Answer answer) {
+    public boolean add(Answer answer) {
         // check whatever there are already four answers
         if (!canAddAnswer()) {
             System.out.println("Four answers have already been provided, can't add more!");
@@ -71,7 +71,7 @@ public class Question extends GenericClass implements Quiz{
         return true;
     }
 
-    boolean add(Answer answer, int index) {
+    public boolean add(Answer answer, int index) {
         // check whatever there are already four answers
         if (!canAddAnswer()) {
             System.out.println("Four answers have already been provided, can't add more!");
@@ -90,7 +90,7 @@ public class Question extends GenericClass implements Quiz{
         return true;
     }
 
-    boolean addAll(List<Answer> answers) {
+    public boolean addAll(List<Answer> answers) {
         if (listOfAnswer.size() + answers.size() > MAX_ANSWERS) {
             System.out.println("question can not contain more than four answers!");
             return false;
@@ -119,11 +119,11 @@ public class Question extends GenericClass implements Quiz{
     }
 
 
-    boolean delete(Answer answer) {
+    public boolean delete(Answer answer) {
         return listOfAnswer.remove(answer);
     }
 
-    boolean delete(int index) {
+    public boolean delete(int index) {
         try {
             listOfAnswer.remove(index);
         } catch (IndexOutOfBoundsException e) {

@@ -1,4 +1,7 @@
-package Lesson10.Final;
+package Lesson10.Final.service;
+
+import Lesson10.Final.model.Answer;
+import Lesson10.Final.model.Question;
 
 import java.util.Arrays;
 import java.util.List;
